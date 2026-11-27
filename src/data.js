@@ -1,0 +1,78 @@
+// ✏️ Alle teksten van de site staan hier.
+
+export const profile = {
+  firstName: 'Sasha',
+  lastName: 'Parchevskyi',
+  role: 'Front-end Developer',
+  photo: 'profile.jpg',
+  location: 'Ede, Nederland',
+  available: true,
+  socials: [
+    { label: 'GitHub', url: 'https://github.com/Bomba123-cool' },
+    // voeg hier LinkedIn / Instagram toe, bijv.:
+    // { label: 'LinkedIn', url: 'https://www.linkedin.com/in/jouw-naam' },
+  ],
+}
+
+export const hero = {
+  eyebrow: 'Front-end Developer · Ede',
+  // woorden tussen [ ] krijgen de groene accentkleur
+  title: 'Ik bouw [moderne websites] — van eerste idee tot [pixel-perfecte] interface',
+  text: 'Ik ben Sasha, 18 jaar en student Software Development aan Technova College in Ede. Ik maak snelle, responsive webapplicaties met React en Tailwind CSS.',
+}
+
+export const about = {
+  title: 'Gedreven door [design] en [schone code]',
+  paragraphs: [
+    'Hoi! Ik ben Sasha Parchevskyi, 18 jaar, en ik zit in het 3e jaar van mijn opleiding aan Technova College in Ede. Mijn focus ligt op front-end: ideeën omzetten in levendige, gebruiksvriendelijke interfaces.',
+    'Ik werk het liefst met React, Tailwind CSS, HTML en CSS. Is er een back-end nodig? Dan bouw ik die ook — met PHP en MySQL. Zo kan ik een website van begin tot eind neerzetten.',
+  ],
+  stats: [
+    { icon: 'clock', value: '18', label: 'Jaar oud, vol energie' },
+    { icon: 'layers', value: '3e jaar', label: 'Technova College, Ede' },
+    { icon: 'code', value: '5+', label: 'Technologieën die ik dagelijks gebruik' },
+    { icon: 'spark', value: 'Full-stack', label: 'Front-end focus, back-end als het moet' },
+  ],
+}
+
+// categorie bepaalt de chip-kleur en het filter
+export const skillCategories = ['Frontend', 'Styling', 'Backend', 'Tools']
+
+export const skills = [
+  { name: 'React', short: 'Re', category: 'Frontend', level: 80, text: 'Componenten, hooks en state voor moderne single-page apps.' },
+  { name: 'HTML5', short: 'H5', category: 'Frontend', level: 95, text: 'Semantische, toegankelijke en SEO-vriendelijke opmaak.' },
+  { name: 'JavaScript', short: 'JS', category: 'Frontend', level: 75, text: 'Interactiviteit, DOM, fetch en API-koppelingen.' },
+  { name: 'Tailwind CSS', short: 'Tw', category: 'Styling', level: 85, text: 'Snel responsive interfaces bouwen met utility classes.' },
+  { name: 'CSS', short: 'CS', category: 'Styling', level: 90, text: 'Flexbox, grid, animaties en responsive design.' },
+  { name: 'PHP', short: 'PH', category: 'Backend', level: 70, text: 'Server-side logica, formulieren en dynamische pagina’s.' },
+  { name: 'MySQL', short: 'SQ', category: 'Backend', level: 60, text: 'Databases ontwerpen en data opslaan en ophalen.' },
+  { name: 'Git & GitHub', short: 'Gi', category: 'Tools', level: 70, text: 'Versiebeheer en samenwerken aan projecten.' },
+]
+
+export const info = {
+  tabs: [
+    {
+      label: 'Opleiding',
+      items: [
+        { period: '3e jaar — heden', title: 'Software Development, Technova College', text: 'MBO-opleiding in Ede: webontwikkeling, programmeren, databases en projectmatig werken.' },
+        { period: 'Zelfstudie', title: 'React & Tailwind CSS', text: 'Naast school leer ik moderne front-end tools door eigen projecten te bouwen.' },
+      ],
+    },
+    {
+      label: 'Projecten',
+      items: [
+        { period: 'GitHub', title: 'Mijn projecten', text: 'Bekijk mijn code en projecten op github.com/Bomba123-cool.', url: 'https://github.com/Bomba123-cool?tab=repositories' },
+        { period: '2026', title: 'Dit portfolio', text: 'Gebouwd met React, Vite en Tailwind CSS — snel, responsive en geoptimaliseerd.' },
+      ],
+    },
+    {
+      label: 'Over mij',
+      facts: [
+        { label: 'Naam', value: 'Sasha Parchevskyi' },
+        { label: 'Leeftijd', value: '18 jaar' },
+        { label: 'Opleiding', value: 'Technova College, Ede' },
+        { label: 'Status', value: 'Open voor stage & projecten' },
+      ],
+    },
+  ],
+}

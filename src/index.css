@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #0b0f0d;
+  --color-surface: #131916;
+  --color-surface-2: #19201c;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-mint: #8ef0c8;
+  --color-teal: #4fd1c5;
+}
+
+html { scroll-padding-top: 5rem; scroll-behavior: smooth; }
+body { @apply bg-bg text-slate-300 font-sans antialiased; }
+
+@layer components {
+  .accent { @apply bg-gradient-to-r from-mint to-teal bg-clip-text text-transparent; }
+  .btn-primary { @apply inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-mint to-teal px-5 py-2.5 text-sm font-medium text-bg transition hover:brightness-110; }
+  .btn-ghost { @apply inline-flex items-center gap-2 rounded-lg border border-line bg-white/[0.02] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white/[0.06]; }
+  .card { @apply rounded-xl border border-line bg-surface; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-md border border-line bg-white/[0.03] px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide; }
+}
+
+/* grid lines + green glow backdrop */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%);
+}
+.glow { background: radial-gradient(ellipse at center, rgb(79 209 197 / 0.18), transparent 65%); }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.bar { width: 0; transition: width 1.2s cubic-bezier(.2,.8,.2,1) .2s; }
+.reveal.visible .bar { width: var(--w); }
