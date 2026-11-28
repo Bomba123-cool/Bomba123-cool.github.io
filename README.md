@@ -1,6 +1,6 @@
 # Sasha Parchevskyi — Portfolio
 
-Persoonlijk portfolio van **Sasha Parchevskyi**, front-end developer uit Ede.
+Persoonlijk portfolio van **Sasha Parchevskyi**, front-end developer uit Barneveld.
 Gebouwd met React, Vite en Tailwind CSS.
 
 🌐 **Live:** https://bomba123-cool.github.io
