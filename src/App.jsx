@@ -1,12 +1,24 @@
+import { useEffect } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
 import Info from './components/Info'
+import Testimonials from './components/Testimonials'
+import Faq from './components/Faq'
 import Contact from './components/Contact'
-import { profile, hero, about, skills, skillCategories, info } from './data'
+import Footer from './components/Footer'
+import { profile, hero, about, skills, skillCategories, info, testimonials, faq } from './data'
 
 export default function App() {
+  // keep section numbers continuous when the reviews section is hidden
+  const n = testimonials.length ? 5 : 4
+
+  // links like /#faq from other pages: scroll once the sections exist
+  useEffect(() => {
+    const el = window.location.hash && document.querySelector(window.location.hash)
+    if (el) requestAnimationFrame(() => el.scrollIntoView())
+  }, [])
   return (
     <>
       <Navbar profile={profile} />
@@ -15,14 +27,11 @@ export default function App() {
         <About about={about} />
         <Skills skills={skills} categories={skillCategories} />
         <Info info={info} />
-        <Contact profile={profile} />
+        <Testimonials testimonials={testimonials} />
+        <Faq faq={faq} number={`0${n}`} />
+        <Contact profile={profile} number={`0${n + 1}`} />
       </main>
-      <footer className="border-t border-line px-5 py-10 sm:px-8">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 text-sm text-slate-500">
-          <span className="text-base font-semibold text-white">Sasha<span className="accent">P</span>.</span>
-          <span>© {new Date().getFullYear()} {profile.firstName} {profile.lastName} · {profile.role}</span>
-        </div>
-      </footer>
+      <Footer />
     </>
   )
 }

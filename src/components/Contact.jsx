@@ -4,7 +4,7 @@ import { Icon } from './ui'
 
 const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY
 
-export default function Contact({ profile }) {
+export default function Contact({ profile, number }) {
   const [status, setStatus] = useState('idle') // idle | sending | success | error
   const [error, setError] = useState('')
 
@@ -33,6 +33,7 @@ export default function Contact({ profile }) {
       if (!json.success) throw new Error(json.message)
       setStatus('success')
       form.reset()
+      window.location.assign('/bedankt/')
     } catch (err) {
       setStatus('error')
       setError(err.message || 'Verzenden mislukt. Probeer het later opnieuw.')
@@ -42,7 +43,7 @@ export default function Contact({ profile }) {
   const input = 'w-full rounded-lg border border-line bg-white/[0.03] px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-mint/60 focus:ring-2 focus:ring-mint/15'
 
   return (
-    <Section id="contact" number="04" label="Contact" title="Heb je een idee? Laten we [samenwerken]">
+    <Section id="contact" number={number} label="Contact" title="Heb je een idee? Laten we [samenwerken]">
       <div className="grid gap-4 lg:grid-cols-[1fr_1.4fr]">
         <div className="flex flex-col gap-4">
           <div className="card p-7">
@@ -81,6 +82,10 @@ export default function Contact({ profile }) {
             <input name="topic" maxLength={120} placeholder="Waar gaat het over?" className={input} /></label>
           <label className="block space-y-2"><span className="text-xs text-slate-400">Bericht</span>
             <textarea name="message" required minLength={10} maxLength={5000} rows={6} placeholder="Vertel iets over je project…" className={`${input} resize-none`} /></label>
+          <p className="text-xs leading-relaxed text-slate-500">
+            Door dit formulier te versturen ga je akkoord met het verwerken van je gegevens zoals beschreven in het{' '}
+            <a href="/privacy/" className="text-mint underline-offset-2 hover:underline">privacybeleid</a>.
+          </p>
           <button type="submit" disabled={status === 'sending'} className="btn-primary w-full justify-center !py-3 disabled:opacity-60">
             {status === 'sending' ? 'Verzenden…' : <>Verstuur bericht <Icon name="mail" className="h-4 w-4" /></>}
           </button>

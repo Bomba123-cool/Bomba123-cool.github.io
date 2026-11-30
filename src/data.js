@@ -76,3 +76,33 @@ export const info = {
     },
   ],
 }
+
+// Veelgestelde vragen — ook gebruikt voor Google (FAQ structured data)
+export const faq = [
+  {
+    q: 'Ben je beschikbaar voor stage of freelance projecten?',
+    a: 'Ja! Ik sta open voor een stageplek en voor freelance webprojecten naast mijn opleiding aan Technova College in Ede. Stuur me een bericht via het contactformulier, dan bespreken we de mogelijkheden.',
+  },
+  {
+    q: 'Wat kost een website?',
+    a: 'Dat hangt af van wat je nodig hebt: een simpele landingspagina is iets heel anders dan een webshop of een website met database. Vertel me over je project, dan krijg je een eerlijke prijsopgave zonder verplichtingen.',
+  },
+  {
+    q: 'Hoe lang duurt het om een website te maken?',
+    a: 'Een eenvoudige landingspagina is meestal binnen 1 à 2 weken klaar. Grotere websites met meerdere pagina’s of een back-end duren langer. Na een korte kennismaking geef ik je een duidelijke planning.',
+  },
+  {
+    q: 'Met welke technologieën werk je?',
+    a: 'Voor de front-end gebruik ik React, Tailwind CSS, HTML, CSS en JavaScript. Voor de back-end werk ik met PHP en MySQL. Elke website die ik bouw is responsive, snel en werkt goed op mobiel.',
+  },
+  {
+    q: 'Kun je ook de back-end, hosting en het onderhoud regelen?',
+    a: 'Ja. Naast de front-end kan ik een back-end bouwen met PHP en MySQL, de website online zetten en helpen met updates na de lancering. Zo heb je één aanspreekpunt van idee tot live website.',
+  },
+]
+
+// Echte reviews van klanten. Voeg alleen reviews toe die je echt hebt gekregen,
+// met toestemming van de klant. Zolang de lijst leeg is, wordt de sectie niet getoond.
+// Voorbeeld:
+// { name: 'Voornaam A.', role: 'Eigenaar, Bedrijfsnaam', text: 'Wat de klant schreef…', project: 'Landingspagina' },
+export const testimonials = []
