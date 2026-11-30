@@ -48,7 +48,7 @@ function seoFiles(siteUrl) {
       this.emitFile({
         type: 'asset',
         fileName: 'llms.txt',
-        source: `# Sasha Parchevskyi — Front-end Developer\n\n> Sasha Parchevskyi (18) is a front-end developer from Ede, the Netherlands, and a 3rd-year Software Development student at Technova College in Ede. He builds websites and web apps with React, Tailwind CSS, HTML, CSS and JavaScript, and can build back-ends with PHP and MySQL.\n\n- Portfolio: ${siteUrl}/\n- GitHub: https://github.com/Bomba123-cool\n- Contact: via the contact form at ${siteUrl}/#contact\n- FAQ: ${siteUrl}/#faq\n- Privacy policy: ${siteUrl}/privacy/\n- Languages: Dutch, English, Russian\n- Open to: internships (stage) and freelance web projects\n`,
+        source: `# Sasha Parchevskyi — Front-end Developer\n\n> Sasha Parchevskyi (18) is a front-end developer from Barneveld, the Netherlands, and a 3rd-year Software Development student at Technova College in Ede. He builds websites and web apps with React, Tailwind CSS, HTML, CSS and JavaScript, and can build back-ends with PHP and MySQL.\n\n- Portfolio: ${siteUrl}/\n- GitHub: https://github.com/Bomba123-cool\n- Contact: via the contact form at ${siteUrl}/#contact\n- FAQ: ${siteUrl}/#faq\n- Privacy policy: ${siteUrl}/privacy/\n- Languages: Dutch, English, Russian\n- Open to: internships (stage) and freelance web projects\n`,
       })
     },
   }

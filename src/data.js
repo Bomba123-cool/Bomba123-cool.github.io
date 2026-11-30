@@ -5,7 +5,7 @@ export const profile = {
   lastName: 'Parchevskyi',
   role: 'Front-end Developer',
   photo: 'profile.jpg',
-  location: 'Ede, Nederland',
+  location: 'Barneveld, Nederland',
   available: true,
   socials: [
     { label: 'GitHub', url: 'https://github.com/Bomba123-cool' },
@@ -15,16 +15,16 @@ export const profile = {
 }
 
 export const hero = {
-  eyebrow: 'Front-end Developer · Ede',
+  eyebrow: 'Front-end Developer · Barneveld',
   // woorden tussen [ ] krijgen de groene accentkleur
   title: 'Ik bouw [moderne websites] — van eerste idee tot [pixel-perfecte] interface',
-  text: 'Ik ben Sasha, 18 jaar en student Software Development aan Technova College in Ede. Ik maak snelle, responsive webapplicaties met React en Tailwind CSS.',
+  text: 'Ik ben Sasha, 18 jaar, uit Barneveld en student Software Development aan Technova College in Ede. Ik maak snelle, responsive webapplicaties met React en Tailwind CSS.',
 }
 
 export const about = {
   title: 'Gedreven door [design] en [schone code]',
   paragraphs: [
-    'Hoi! Ik ben Sasha Parchevskyi, 18 jaar, en ik zit in het 3e jaar van mijn opleiding aan Technova College in Ede. Mijn focus ligt op front-end: ideeën omzetten in levendige, gebruiksvriendelijke interfaces.',
+    'Hoi! Ik ben Sasha Parchevskyi, 18 jaar, ik woon in Barneveld en zit in het 3e jaar van mijn opleiding aan Technova College in Ede. Mijn focus ligt op front-end: ideeën omzetten in levendige, gebruiksvriendelijke interfaces.',
     'Ik werk het liefst met React, Tailwind CSS, HTML en CSS. Is er een back-end nodig? Dan bouw ik die ook — met PHP en MySQL. Zo kan ik een website van begin tot eind neerzetten.',
   ],
   stats: [

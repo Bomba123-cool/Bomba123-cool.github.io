@@ -7,7 +7,7 @@ const sections = [
   {
     title: 'Wie ben ik?',
     body: [
-      'Deze website is van Sasha Parchevskyi, front-end developer uit Ede (Nederland). Ik ben verantwoordelijk voor de verwerking van de persoonsgegevens die via deze website binnenkomen.',
+      'Deze website is van Sasha Parchevskyi, front-end developer uit Barneveld (Nederland). Ik ben verantwoordelijk voor de verwerking van de persoonsgegevens die via deze website binnenkomen.',
       'Vragen over privacy? Stuur me een bericht via het contactformulier op de homepage.',
     ],
   },

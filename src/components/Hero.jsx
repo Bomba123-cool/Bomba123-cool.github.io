@@ -29,7 +29,7 @@ export default function Hero({ profile, hero }) {
 
         <div className="relative">
           <div className="card overflow-hidden p-2">
-            <Photo src={profile.photo} alt={`${profile.firstName} ${profile.lastName}, ${profile.role} uit Ede`} fetchPriority="high"
+            <Photo src={profile.photo} alt={`${profile.firstName} ${profile.lastName}, ${profile.role} uit ${profile.location.split(',')[0]}`} fetchPriority="high"
               initials={profile.firstName[0] + profile.lastName[0]} className="aspect-[4/5] w-full rounded-lg" />
           </div>
           {/* floating info card */}
