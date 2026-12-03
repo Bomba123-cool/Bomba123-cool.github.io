@@ -71,6 +71,7 @@ export default defineConfig(({ mode }) => {
           projecten: resolve(import.meta.dirname, 'projecten/index.html'),
           barber: resolve(import.meta.dirname, 'projecten/barber/index.html'),
           restaurant: resolve(import.meta.dirname, 'projecten/restaurant/index.html'),
+          garage: resolve(import.meta.dirname, 'projecten/garage/index.html'),
           notFound: resolve(import.meta.dirname, '404.html'),
         },
         // React in its own cached chunk, shared by all pages

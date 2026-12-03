@@ -113,6 +113,16 @@ export const testimonials = []
 // type: 'Concept' = eigen ontwerp (geen echte klant), 'Klant' = gemaakt voor een echte klant.
 export const projects = [
   {
+    slug: 'garage',
+    title: 'Style Garage — Autogarage',
+    type: 'Concept',
+    year: '2026',
+    url: '/projecten/garage/',
+    text: 'Een lichte, strakke website voor een autogarage met customs-afdeling. Bij het openen rolt een garagedeur omhoog, en klanten plannen hun afspraak in vier stappen: kenteken, diensten, een vrije tijd en hun gegevens.',
+    features: ['Garagedeur die omhoog rolt in de hero', 'Afspraak plannen op kenteken (4 stappen)', 'Voor-en-na-slider voor detailing', 'Auto die meerijdt met je scroll + prijzen per autoformaat'],
+    tech: ['React', 'Tailwind CSS', 'CSS-animaties', 'Vite'],
+  },
+  {
     slug: 'restaurant',
     title: 'Aurum — Fine dining',
     type: 'Concept',
