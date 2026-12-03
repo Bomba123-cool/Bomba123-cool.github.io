@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
+// Animation helpers shared by all demo sites. Styling lives in ./effects.css.
+
 export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 // inside the portfolio's preview iframe: no intro, no custom cursor
 export const inPreview = () => window.self !== window.top
@@ -172,26 +174,18 @@ export function Cursor() {
   )
 }
 
-// Opening curtain: the name, a growing line, then the panel lifts away
-export function Intro({ name, onDone }) {
-  const [skip] = useState(() => reducedMotion() || inPreview() || sessionStorage.getItem('scherp-intro'))
+// Opening curtain: the site's own content (name / logo), then the panel lifts away.
+// Shown once per browser session; storageKey keeps the sites apart.
+export function Intro({ storageKey, onDone, duration = 1250, children }) {
+  const [skip] = useState(() => reducedMotion() || inPreview() || sessionStorage.getItem(storageKey))
   useEffect(() => {
     if (skip) return onDone()
-    sessionStorage.setItem('scherp-intro', '1')
-    const t = setTimeout(onDone, 1250)
+    sessionStorage.setItem(storageKey, '1')
+    const t = setTimeout(onDone, duration)
     return () => clearTimeout(t)
-  }, [skip, onDone])
+  }, [skip, onDone, storageKey, duration])
   if (skip) return null
-  return (
-    <div className="intro" aria-hidden="true">
-      <div className="text-center">
-        <div className="intro-name font-display text-6xl font-semibold uppercase tracking-[0.2em] text-cream sm:text-8xl">
-          <SplitText text={name} step={0.06} />
-        </div>
-        <div className="intro-line mx-auto mt-6 h-px bg-brass" />
-      </div>
-    </div>
-  )
+  return <div className="intro" aria-hidden="true">{children}</div>
 }
 
 // Scroll speed as a CSS variable (--skew) on <html>, used to lean the marquee

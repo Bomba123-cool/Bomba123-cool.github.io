@@ -113,6 +113,16 @@ export const testimonials = []
 // type: 'Concept' = eigen ontwerp (geen echte klant), 'Klant' = gemaakt voor een echte klant.
 export const projects = [
   {
+    slug: 'restaurant',
+    title: 'Aurum — Fine dining',
+    type: 'Concept',
+    year: '2026',
+    url: '/projecten/restaurant/',
+    text: 'Een luxe website voor een sterrenrestaurant in zwart en goud. Het hoogtepunt: een Apple-style scrollvideo — de video speelt beeld voor beeld af terwijl je scrolt en groeit van een kaart tot een volledig scherm.',
+    features: ['Apple-style scrollvideo (canvas)', 'Horizontaal scrollende gerechten', 'Menu met foto die je cursor volgt', 'Gouden vonken in de hero + reserverings-ticket'],
+    tech: ['React', 'Tailwind CSS', 'Canvas', 'Vite'],
+  },
+  {
     slug: 'barber',
     title: 'Scherp — Barbershop',
     type: 'Concept',

@@ -1,5 +1,6 @@
 /* Own Tailwind build for the barber site: only scans this folder */
 @import "tailwindcss" source(none);
+@import "../shared/effects.css";
 @source "./";
 
 @theme {
@@ -14,10 +15,10 @@
   --color-rule: rgb(239 231 218 / 0.12);
 }
 
+:root { --fx-bg: var(--color-ink); --fx-fg: var(--color-cream); --fx-accent: var(--color-brass); --fx-font: var(--font-display); }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body { @apply bg-ink font-sans text-cream antialiased; overflow-x: hidden; }
 ::selection { background: var(--color-brass); color: var(--color-ink); }
-.has-cursor, .has-cursor * { cursor: none !important; }
 
 /* ---------- buttons & links ---------- */
 /* in a layer, so utilities like `hidden sm:inline-flex` can still override them */
@@ -43,8 +44,6 @@ body { @apply bg-ink font-sans text-cream antialiased; overflow-x: hidden; }
 }
 .btn-round:hover { background: var(--color-cream); transform: scale(1.06); }
 
-.magnetic { display: inline-block; transition: transform .45s cubic-bezier(.2,.9,.3,1.3); }
-
 .nav-link { @apply relative font-display text-sm uppercase tracking-[0.2em] text-cream/80 transition hover:text-cream; }
 .nav-link::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px; background: var(--color-brass);
@@ -57,30 +56,7 @@ body { @apply bg-ink font-sans text-cream antialiased; overflow-x: hidden; }
 .mobile-menu.open { grid-template-rows: 1fr; }
 .mobile-menu li { opacity: 0; transform: translateY(16px); transition: .4s ease calc(var(--i) * 0.06s); }
 .mobile-menu.open li { opacity: 1; transform: none; }
-.demo-pill {
-  @apply fixed bottom-4 left-4 z-50 inline-flex items-center gap-1.5 rounded-full border border-rule bg-ink/80 px-3.5 py-2 text-xs text-cream/80 backdrop-blur transition hover:border-brass hover:text-cream;
 }
-}
-
-/* ---------- intro curtain ---------- */
-.intro {
-  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--color-ink);
-  animation: curtain .9s cubic-bezier(.8,0,.2,1) 1.05s forwards;
-}
-.intro-line { width: 0; animation: grow .8s cubic-bezier(.7,0,.3,1) .3s forwards; }
-.intro .split-char { animation: rise .7s cubic-bezier(.2,.8,.2,1) var(--d) both; }
-@keyframes curtain { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
-@keyframes grow { to { width: 100%; } }
-
-/* ---------- split text ---------- */
-.split-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .04em; }
-.split-char { display: inline-block; transform: translateY(110%); }
-.is-ready .hero .split-char { animation: rise 1s cubic-bezier(.2,.85,.2,1) var(--d) both; }
-@keyframes rise { from { transform: translateY(110%) rotate(6deg); } to { transform: none; } }
-
-.hero-fade { opacity: 0; transform: translateY(24px); }
-.is-ready .hero-fade { animation: fadeUp 1s cubic-bezier(.2,.8,.2,1) var(--d, 0s) both; }
-@keyframes fadeUp { to { opacity: 1; transform: none; } }
 
 /* ---------- hero ---------- */
 /* parallax: --px/--py = smoothed cursor (-1…1), --sy = scroll in px, --sp = scroll in screens */
@@ -129,18 +105,6 @@ body { @apply bg-ink font-sans text-cream antialiased; overflow-x: hidden; }
 @keyframes marquee { to { translate: -50% 0; } }
 .text-outline { color: transparent; -webkit-text-stroke: 1px rgb(239 231 218 / 0.45); }
 
-/* ---------- scroll reveals ---------- */
-[data-reveal] { transition: opacity 1s cubic-bezier(.2,.8,.2,1), transform 1s cubic-bezier(.2,.8,.2,1); transition-delay: var(--delay, 0s); }
-[data-reveal="up"] { opacity: 0; transform: translateY(48px); }
-[data-reveal="left"] { opacity: 0; transform: translateX(-60px); }
-[data-reveal="right"] { opacity: 0; transform: translateX(60px); }
-[data-reveal="scale"] { opacity: 0; transform: scale(.9); }
-[data-reveal="clip"] { transform: translateY(40px); }
-/* the clip sits on a child: a fully clipped target would never count as "visible" */
-[data-reveal="clip"] > .clip-inner { clip-path: inset(100% 0 0 0); transition: clip-path 1.2s cubic-bezier(.7,0,.2,1) var(--delay, 0s); }
-[data-reveal].in { opacity: 1; transform: none; }
-[data-reveal].in > .clip-inner { clip-path: inset(0 0 0 0); }
-
 /* ---------- values ---------- */
 .value-line { width: 48px; transition: width .7s cubic-bezier(.7,0,.2,1); }
 .value:hover .value-line { width: 100%; }
@@ -155,10 +119,6 @@ body { @apply bg-ink font-sans text-cream antialiased; overflow-x: hidden; }
 .leader { flex: 1; border-bottom: 1px dotted rgb(239 231 218 / 0.25); transform: translateY(-6px); }
 .service-price { transition: transform .4s ease; }
 .service:hover .service-price { transform: translateX(-8px) scale(1.08); }
-
-/* ---------- about: words light up while scrolling ---------- */
-.scroll-word { color: rgb(239 231 218 / 0.14); transition: color .35s ease; }
-.scroll-word.lit { color: var(--color-cream); }
 
 /* ---------- gallery tiles ---------- */
 .tile {
@@ -202,25 +162,7 @@ body { @apply bg-ink font-sans text-cream antialiased; overflow-x: hidden; }
 }
 .toast.show { opacity: 1; transform: none; }
 
-/* ---------- custom cursor ---------- */
-.cursor-dot, .cursor-ring { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; transition: opacity .3s; }
-.cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--color-brass); }
-.cursor-ring { width: 0; height: 0; }
-.cursor-ring::before {
-  content: ""; position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%;
-  border: 1px solid rgb(239 231 218 / 0.5); transition: transform .35s cubic-bezier(.2,.8,.2,1), background .35s, border-color .35s;
-}
-.cursor-ring.is-hover::before { transform: scale(2.1); background: rgb(200 164 106 / 0.15); border-color: var(--color-brass); }
-.cursor-ring.is-down::before { transform: scale(.7); }
-.cursor-ring span {
-  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) scale(.6); opacity: 0; white-space: nowrap;
-  font: 500 10px/1 var(--font-display); text-transform: uppercase; letter-spacing: .15em; color: var(--color-cream); transition: .3s;
-}
-.cursor-ring span.show { opacity: 1; transform: translate(-50%, -50%); }
-
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important; }
-  .split-char, .hero-fade { transform: none; opacity: 1; }
   .marquee-track { animation: none; }
 }

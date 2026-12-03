@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Icon from './icons'
-import { Cursor, CountUp, Intro, Magnetic, inPreview, reducedMotion, ScrollWords, SplitText, useReveal, useScrollSkew } from './effects'
+import { Cursor, CountUp, Intro, Magnetic, inPreview, reducedMotion, ScrollWords, SplitText, useReveal, useScrollSkew } from '../shared/effects'
 import { about, gallery, hours, nav, services, shop, stats, values } from './data'
 
 export default function Barber() {
@@ -11,7 +11,14 @@ export default function Barber() {
 
   return (
     <div className={ready ? 'is-ready' : ''}>
-      <Intro name={shop.name} onDone={done} />
+      <Intro storageKey="scherp-intro" onDone={done}>
+        <div className="text-center">
+          <div className="font-display text-6xl font-semibold uppercase tracking-[0.2em] text-cream sm:text-8xl">
+            <SplitText text={shop.name} step={0.06} />
+          </div>
+          <div className="intro-line mx-auto mt-6 h-px bg-brass" />
+        </div>
+      </Intro>
       <Cursor />
       <Header />
       <main>
