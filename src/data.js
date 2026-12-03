@@ -18,18 +18,19 @@ export const hero = {
   eyebrow: 'Front-end Developer · Barneveld',
   // woorden tussen [ ] krijgen de groene accentkleur
   title: 'Ik bouw [moderne websites] — van eerste idee tot [pixel-perfecte] interface',
-  text: 'Ik ben Sasha, 18 jaar, uit Barneveld en student Software Development aan Technova College in Ede. Ik maak snelle, responsive webapplicaties met React en Tailwind CSS.',
+  text: 'Ik ben Sasha, front-end developer uit Barneveld. Ik ontwerp en bouw snelle, responsive websites met React en Tailwind CSS — voor ondernemers, starters en bedrijven. Op zoek naar een website die opvalt? Ik maak hem graag voor je.',
 }
 
 export const about = {
   title: 'Gedreven door [design] en [schone code]',
   paragraphs: [
-    'Hoi! Ik ben Sasha Parchevskyi, 18 jaar, ik woon in Barneveld en zit in het 3e jaar van mijn opleiding aan Technova College in Ede. Mijn focus ligt op front-end: ideeën omzetten in levendige, gebruiksvriendelijke interfaces.',
+    'Hoi! Ik ben Sasha Parchevskyi, front-end developer uit Barneveld. Ik zet ideeën om in levendige, gebruiksvriendelijke websites die snel laden en er op elk scherm goed uitzien — met oog voor detail en vloeiende animaties.',
     'Ik werk het liefst met React, Tailwind CSS, HTML en CSS. Is er een back-end nodig? Dan bouw ik die ook — met PHP en MySQL. Zo kan ik een website van begin tot eind neerzetten.',
+    'Heb je een bedrijf en wil je een website die indruk maakt? Bekijk mijn projecten of stuur me een bericht — dan bouwen we samen iets moois.',
   ],
   stats: [
-    { icon: 'clock', value: '18', label: 'Jaar oud, vol energie' },
-    { icon: 'layers', value: '3e jaar', label: 'Technova College, Ede' },
+    { icon: 'layers', value: 'Op maat', label: 'Elke website uniek ontworpen' },
+    { icon: 'clock', value: '1–2 wk', label: 'Voor een complete landingspagina' },
     { icon: 'code', value: '5+', label: 'Technologieën die ik dagelijks gebruik' },
     { icon: 'spark', value: 'Full-stack', label: 'Front-end focus, back-end als het moet' },
   ],
@@ -52,16 +53,17 @@ export const skills = [
 export const info = {
   tabs: [
     {
-      label: 'Opleiding',
+      label: 'Ervaring',
       items: [
-        { period: '3e jaar — heden', title: 'Software Development, Technova College', text: 'MBO-opleiding in Ede: webontwikkeling, programmeren, databases en projectmatig werken.' },
-        { period: 'Zelfstudie', title: 'React & Tailwind CSS', text: 'Naast school leer ik moderne front-end tools door eigen projecten te bouwen.' },
+        { period: 'Heden', title: 'Front-end developer', text: 'Ik ontwerp en bouw websites en landingspagina’s met React en Tailwind CSS: responsive, snel en met animaties die opvallen.' },
+        { period: 'Achtergrond', title: 'Software Development', text: 'Opgeleid in webontwikkeling, programmeren, databases en projectmatig werken — van front-end tot PHP-back-end.' },
       ],
     },
     {
       label: 'Projecten',
       items: [
-        { period: 'GitHub', title: 'Mijn projecten', text: 'Bekijk mijn code en projecten op github.com/Bomba123-cool.', url: 'https://github.com/Bomba123-cool?tab=repositories' },
+        { period: 'Concept', title: 'Scherp — Barbershop', text: 'Website voor een barbershop met een parallax-hero, scroll-animaties en een live openingstijden-badge.', url: '/projecten/barber/', linkLabel: 'Bekijk live' },
+        { period: 'GitHub', title: 'Mijn code', text: 'Bekijk mijn code en projecten op github.com/Bomba123-cool.', url: 'https://github.com/Bomba123-cool?tab=repositories', linkLabel: 'Bekijk op GitHub' },
         { period: '2026', title: 'Dit portfolio', text: 'Gebouwd met React, Vite en Tailwind CSS — snel, responsive en geoptimaliseerd.' },
       ],
     },
@@ -69,9 +71,9 @@ export const info = {
       label: 'Over mij',
       facts: [
         { label: 'Naam', value: 'Sasha Parchevskyi' },
-        { label: 'Leeftijd', value: '18 jaar' },
-        { label: 'Opleiding', value: 'Technova College, Ede' },
-        { label: 'Status', value: 'Open voor stage & projecten' },
+        { label: 'Woonplaats', value: 'Barneveld' },
+        { label: 'Specialisatie', value: 'React & Tailwind CSS' },
+        { label: 'Status', value: 'Open voor nieuwe projecten' },
       ],
     },
   ],
@@ -80,8 +82,8 @@ export const info = {
 // Veelgestelde vragen — ook gebruikt voor Google (FAQ structured data)
 export const faq = [
   {
-    q: 'Ben je beschikbaar voor stage of freelance projecten?',
-    a: 'Ja! Ik sta open voor een stageplek en voor freelance webprojecten naast mijn opleiding aan Technova College in Ede. Stuur me een bericht via het contactformulier, dan bespreken we de mogelijkheden.',
+    q: 'Ben je beschikbaar voor nieuwe projecten?',
+    a: 'Ja! Ik neem nieuwe webprojecten aan voor ondernemers en bedrijven, van een landingspagina tot een complete website. Stuur me een bericht via het contactformulier, dan bespreken we de mogelijkheden.',
   },
   {
     q: 'Wat kost een website?',
@@ -106,3 +108,18 @@ export const faq = [
 // Voorbeeld:
 // { name: 'Voornaam A.', role: 'Eigenaar, Bedrijfsnaam', text: 'Wat de klant schreef…', project: 'Landingspagina' },
 export const testimonials = []
+
+// Websites op de pagina /projecten/. De nieuwste bovenaan.
+// type: 'Concept' = eigen ontwerp (geen echte klant), 'Klant' = gemaakt voor een echte klant.
+export const projects = [
+  {
+    slug: 'barber',
+    title: 'Scherp — Barbershop',
+    type: 'Concept',
+    year: '2026',
+    url: '/projecten/barber/',
+    text: 'Een donkere, stoere website voor een barbershop. De hero-foto zoomt op uit het donker en heeft diepte: foto, tekst en badge bewegen elk op hun eigen snelheid mee met je muis en het scrollen.',
+    features: ['Parallax-hero (muis + scroll)', 'Scroll-animaties en tekst-reveals', 'Live „nu open”-badge', 'Eigen cursor en magnetische knoppen'],
+    tech: ['React', 'Tailwind CSS', 'CSS-animaties', 'Vite'],
+  },
+]

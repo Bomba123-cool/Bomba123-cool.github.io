@@ -17,7 +17,7 @@ export default function Hero({ profile, hero }) {
 
           <div className="mt-9 flex flex-wrap gap-3">
             <a href="#contact" className="btn-primary">Neem contact op <Icon name="arrow" className="h-4 w-4" /></a>
-            <a href="#skills" className="btn-ghost">Bekijk vaardigheden</a>
+            <a href="/projecten/" className="btn-ghost">Bekijk projecten</a>
           </div>
 
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-500">

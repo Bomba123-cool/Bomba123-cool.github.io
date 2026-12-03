@@ -10,6 +10,7 @@ export const links = [
   { id: 'about', label: 'Over mij' },
   { id: 'skills', label: 'Vaardigheden' },
   { id: 'info', label: 'Info' },
+  { id: 'projecten', label: 'Projecten', href: '/projecten/' },
   { id: 'reviews', label: 'Reviews' },
   { id: 'faq', label: 'FAQ' },
   { id: 'contact', label: 'Contact' },
@@ -22,14 +23,15 @@ export default function Navbar({ profile }) {
 
   useEffect(() => {
     const isHome = !!document.getElementById('home')
+    const page = navLinks().find((l) => l.href && location.pathname.startsWith(l.href))
     const onScroll = () => {
       setScrolled(window.scrollY > 10)
-      if (!isHome) return setActive(null)
+      if (!isHome) return setActive(page ? page.id : null)
       const pos = window.scrollY + window.innerHeight / 3
       let current = 'home'
       for (const { id } of navLinks()) {
         const el = document.getElementById(id)
-        if (el && el.offsetTop <= pos) current = id
+        if (el && el.offsetTop <= pos) current = id // page links (Projecten) have no section, so they are skipped
       }
       if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) current = navLinks().at(-1).id
       setActive(current)
@@ -47,10 +49,10 @@ export default function Navbar({ profile }) {
         </a>
 
         {/* grouped pill nav, like the reference */}
-        <ul className="hidden overflow-hidden rounded-lg border border-line bg-white/[0.02] md:flex">
+        <ul className="hidden overflow-hidden rounded-lg border border-line bg-white/[0.02] lg:flex">
           {navLinks().map((l, i) => (
             <li key={l.id} className={i ? 'border-l border-line' : ''}>
-              <a href={`/#${l.id}`}
+              <a href={l.href || `/#${l.id}`}
                 className={`block px-4 py-1.5 text-[13px] transition ${active === l.id ? 'bg-white/[0.07] text-white' : 'text-slate-400 hover:text-white'}`}>
                 {l.label}
               </a>
@@ -65,17 +67,17 @@ export default function Navbar({ profile }) {
           </a>
           <a href="/#contact" className="btn-primary hidden !py-2 sm:inline-flex">Neem contact op</a>
           <button onClick={() => setOpen(!open)} aria-label="Menu"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-slate-300 md:hidden">
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-slate-300 lg:hidden">
             <Icon name={open ? 'close' : 'menu'} />
           </button>
         </div>
       </nav>
 
       {open && (
-        <ul className="space-y-1 border-t border-line bg-bg/95 px-5 py-4 backdrop-blur-xl md:hidden">
+        <ul className="space-y-1 border-t border-line bg-bg/95 px-5 py-4 backdrop-blur-xl lg:hidden">
           {navLinks().map((l) => (
             <li key={l.id}>
-              <a href={`/#${l.id}`} onClick={() => setOpen(false)}
+              <a href={l.href || `/#${l.id}`} onClick={() => setOpen(false)}
                 className={`block rounded-lg px-4 py-2.5 text-sm ${active === l.id ? 'bg-white/[0.07] text-white' : 'text-slate-400'}`}>
                 {l.label}
               </a>

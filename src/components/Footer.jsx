@@ -6,6 +6,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 text-sm text-slate-500">
         <a href="/" className="text-base font-semibold text-white">Sasha<span className="accent">P</span>.</a>
         <nav className="flex flex-wrap gap-x-5 gap-y-2">
+          <a href="/projecten/" className="transition hover:text-white">Projecten</a>
           <a href="/#faq" className="transition hover:text-white">FAQ</a>
           <a href="/privacy/" className="transition hover:text-white">Privacybeleid</a>
           {profile.socials.map((s) => (

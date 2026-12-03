@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "./projects"; /* the demo sites have their own CSS */
 
 @theme {
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;

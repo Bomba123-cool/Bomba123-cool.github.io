@@ -42,13 +42,13 @@ function seoFiles(siteUrl) {
       this.emitFile({
         type: 'asset',
         fileName: 'sitemap.xml',
-        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${siteUrl}/</loc><lastmod>${today}</lastmod><priority>1.0</priority></url>\n  <url><loc>${siteUrl}/privacy/</loc><lastmod>${today}</lastmod><priority>0.3</priority></url>\n</urlset>\n`,
+        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${siteUrl}/</loc><lastmod>${today}</lastmod><priority>1.0</priority></url>\n  <url><loc>${siteUrl}/projecten/</loc><lastmod>${today}</lastmod><priority>0.8</priority></url>\n  <url><loc>${siteUrl}/privacy/</loc><lastmod>${today}</lastmod><priority>0.3</priority></url>\n</urlset>\n`,
       })
       // llms.txt: a short summary that AI search tools (ChatGPT, Perplexity, Claude) can read
       this.emitFile({
         type: 'asset',
         fileName: 'llms.txt',
-        source: `# Sasha Parchevskyi — Front-end Developer\n\n> Sasha Parchevskyi (18) is a front-end developer from Barneveld, the Netherlands, and a 3rd-year Software Development student at Technova College in Ede. He builds websites and web apps with React, Tailwind CSS, HTML, CSS and JavaScript, and can build back-ends with PHP and MySQL.\n\n- Portfolio: ${siteUrl}/\n- GitHub: https://github.com/Bomba123-cool\n- Contact: via the contact form at ${siteUrl}/#contact\n- FAQ: ${siteUrl}/#faq\n- Privacy policy: ${siteUrl}/privacy/\n- Languages: Dutch, English, Russian\n- Open to: internships (stage) and freelance web projects\n`,
+        source: `# Sasha Parchevskyi — Front-end Developer\n\n> Sasha Parchevskyi is a front-end developer from Barneveld, the Netherlands. He designs and builds websites and web apps for businesses with React, Tailwind CSS, HTML, CSS and JavaScript, and can build back-ends with PHP and MySQL.\n\n- Portfolio: ${siteUrl}/\n- GitHub: https://github.com/Bomba123-cool\n- Contact: via the contact form at ${siteUrl}/#contact\n- Projects: ${siteUrl}/projecten/\n- FAQ: ${siteUrl}/#faq\n- Privacy policy: ${siteUrl}/privacy/\n- Languages: Dutch, English, Russian\n- Open to: new web projects for businesses and entrepreneurs\n`,
       })
     },
   }
@@ -68,6 +68,8 @@ export default defineConfig(({ mode }) => {
           main: resolve(import.meta.dirname, 'index.html'),
           bedankt: resolve(import.meta.dirname, 'bedankt/index.html'),
           privacy: resolve(import.meta.dirname, 'privacy/index.html'),
+          projecten: resolve(import.meta.dirname, 'projecten/index.html'),
+          barber: resolve(import.meta.dirname, 'projecten/barber/index.html'),
           notFound: resolve(import.meta.dirname, '404.html'),
         },
         // React in its own cached chunk, shared by all pages

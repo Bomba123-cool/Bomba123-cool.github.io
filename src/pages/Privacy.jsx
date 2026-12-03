@@ -19,7 +19,7 @@ const sections = [
   {
     title: 'Waarvoor gebruik ik je gegevens?',
     body: [
-      'Ik gebruik je gegevens uitsluitend om je bericht te lezen en te beantwoorden, bijvoorbeeld over een project, stage of samenwerking. Ik gebruik ze niet voor nieuwsbrieven of reclame en verkoop ze nooit aan anderen.',
+      'Ik gebruik je gegevens uitsluitend om je bericht te lezen en te beantwoorden, bijvoorbeeld over een project of samenwerking. Ik gebruik ze niet voor nieuwsbrieven of reclame en verkoop ze nooit aan anderen.',
       'De grondslag hiervoor is je toestemming (je verstuurt het formulier zelf) en mijn gerechtvaardigd belang om op je vraag te reageren (artikel 6 lid 1 sub a en f AVG).',
     ],
   },

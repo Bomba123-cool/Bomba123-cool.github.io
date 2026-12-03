@@ -35,8 +35,8 @@ export default function Info({ info }) {
                 <h3 className="text-xl font-light text-white">{it.title}</h3>
                 <p className="mt-2 text-sm text-slate-400">{it.text}</p>
                 {it.url && (
-                  <a href={it.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-sm text-mint hover:underline">
-                    Bekijk op GitHub <Icon name="arrow" className="h-4 w-4" />
+                  <a href={it.url} {...(it.url.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })} className="mt-4 inline-flex items-center gap-1.5 text-sm text-mint hover:underline">
+                    {it.linkLabel || 'Bekijk'} <Icon name="arrow" className="h-4 w-4" />
                   </a>
                 )}
               </div>
